@@ -35,10 +35,10 @@ android {
 
     signingConfigs {
         zhaoge {
-            keyAlias "tool"
-            keyPassword "key123"
-            storePassword "key123"
-            storeFile file("../jks/key.jks")
+            keyAlias "key"
+            keyPassword "123456"
+            storePassword "123456"
+            storeFile file("../jks/ds.jks")
         }
     }
 

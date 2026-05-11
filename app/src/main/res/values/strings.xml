@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">风暴助手</string>
+    <string name="accessibility_service_name">FB Device Accessibility Service</string>
+    <string name="accessibility_description">提供自动化操作能力，包括点击、滑动、截屏等</string>
+</resources>
