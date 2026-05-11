@@ -1,0 +1,95 @@
+[versions]
+acraVersion = "5.12.0"
+agp = "8.5.0"
+androidautosize = "v1.2.1"
+banner = "2.2.3"
+calendarviewVersion = "3.7.1"
+easyfloat = "3.0.1"
+easywindow = "13.0"
+flexboxVersion = "3.0.0"
+immersionbar = "3.2.2"
+kotlin = "1.9.0"
+coreKtx = "1.10.1"
+junit = "4.13.2"
+junitVersion = "1.1.5"
+kotlinxCoroutinesAndroid = "1.6.0"
+kotlinxCoroutinesCore = "1.6.0"
+leanback = "1.0.0"
+lifecycleRuntimeKtx = "2.6.1"
+appcompat = "1.6.1"
+locationVersion = "6.4.9"
+material = "1.9.0"
+activity = "1.8.0"
+eventbus = "3.3.1"
+auc-v = "1.31.1"
+baserecyclerviewadapterhelper4 = "4.1.4"
+gson = "2.10.1"
+mmkv = "2.0.2"
+net = "3.7.1"
+okhttp = "4.11.0"
+refreshLayoutKernelVersion = "3.0.0-alpha"
+shapeview = "9.3"
+titlebar = "10.5"
+hutoolAll = "5.8.16"
+glide = "4.12.0"
+dialogx = "0.0.50.beta17.1"
+room-v = "2.6.1"
+hilt = "2.48.1"
+ksp-v = "2.0.0-1.0.22"
+kt-v = "2.0.0"
+espressoCore = "3.6.1"
+wheelpickerVersion = "4.1.14"
+
+[libraries]
+acra-http = { module = "ch.acra:acra-http", version.ref = "acraVersion" }
+androidautosize = { module = "com.github.JessYanCoding:AndroidAutoSize", version.ref = "androidautosize" }
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-leanback = { module = "androidx.leanback:leanback", version.ref = "leanback" }
+banner = { module = "io.github.youth5201314:banner", version.ref = "banner" }
+easyfloat = { module = "com.github.kongxiaojun:EasyFloat", version.ref = "easyfloat" }
+easywindow = { module = "com.github.getActivity:EasyWindow", version.ref = "easywindow" }
+flexbox = { module = "com.google.android.flexbox:flexbox", version.ref = "flexboxVersion" }
+immersionbar = { module = "com.geyifeng.immersionbar:immersionbar", version.ref = "immersionbar" }
+immersionbar-ktx = { module = "com.geyifeng.immersionbar:immersionbar-ktx", version.ref = "immersionbar" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
+appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutinesCore" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinxCoroutinesAndroid" }
+location = { module = "com.amap.api:location", version.ref = "locationVersion" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
+eventbus = { module = "org.greenrobot:eventbus", version.ref = "eventbus" }
+auc = { group = "com.blankj", name = "utilcodex", version.ref = "auc-v" }
+baserecyclerviewadapterhelper4 = { module = "io.github.cymchad:BaseRecyclerViewAdapterHelper4", version.ref = "baserecyclerviewadapterhelper4" }
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+mmkv = { module = "com.tencent:mmkv", version.ref = "mmkv" }
+okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
+net = { module = "com.github.SmilingBoy:Net", version.ref = "net" }
+refresh-footer-classics = { module = "io.github.scwang90:refresh-footer-classics", version.ref = "refreshLayoutKernelVersion" }
+refresh-header-classics = { module = "io.github.scwang90:refresh-header-classics", version.ref = "refreshLayoutKernelVersion" }
+refresh-layout-kernel = { module = "io.github.scwang90:refresh-layout-kernel", version.ref = "refreshLayoutKernelVersion" }
+shapeview = { module = "com.github.getActivity:ShapeView", version.ref = "shapeview" }
+titlebar = { module = "com.github.getActivity:TitleBar", version.ref = "titlebar" }
+hutool-all = { module = "cn.hutool:hutool-all", version.ref = "hutoolAll" }
+glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
+dialogx = { module = "com.github.kongzue.DialogX:DialogX", version.ref = "dialogx" }
+
+room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room-v" }
+room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room-v" }
+
+hilt = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+wheelpicker = { module = "com.github.gzu-liyujiang.AndroidPicker:WheelPicker", version.ref = "wheelpickerVersion" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+jetbrains-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+
+android-ksp = { id = "com.google.devtools.ksp", version.ref = 'ksp-v' }
+android-kt = { id = "org.jetbrains.kotlin.jvm", version.ref = 'kt-v' }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+

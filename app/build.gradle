@@ -1,0 +1,135 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.jetbrains.kotlin.android)
+    id 'kotlin-kapt'
+    alias(libs.plugins.android.ksp)
+    alias(libs.plugins.hilt)
+}
+
+android {
+    namespace 'com.fb.mobile'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.fb.mobile"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.1"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables {
+            useSupportLibrary true
+        }
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments = ["room.schemaLocation": "$projectDir/schemas".toString()]
+            }
+        }
+
+        // 🔥 新增：仅支持 arm64-v8a 架构，减小 APK 体积
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    signingConfigs {
+        zhaoge {
+            keyAlias "tool"
+            keyPassword "key123"
+            storePassword "key123"
+            storeFile file("../jks/key.jks")
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.zhaoge
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            android.applicationVariants.all { variant ->
+                def formattedDate = new Date().format('MMddHHmm')
+                def flavorName = variant.flavorName
+                variant.outputs.all {
+                    outputFileName = "${flavorName}_v${defaultConfig.versionName}_${defaultConfig.versionCode}_${formattedDate}.apk"
+                }
+            }
+        }
+    }
+
+    flavorDimensions "default"
+    productFlavors {
+        zhaoge {
+            dimension "default"
+            signingConfig signingConfigs.zhaoge
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+    buildFeatures {
+        buildConfig true
+        dataBinding = true
+    }
+    dataBinding {
+        enabled = true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.5.1'
+    }
+    packaging {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+    }
+}
+
+kapt {
+    correctErrorTypes true
+    arguments {
+        arg("room.schemaLocation", "$projectDir/schemas")
+    }
+}
+
+dependencies {
+    implementation libs.androidx.core.ktx
+    implementation libs.androidx.lifecycle.runtime.ktx
+    implementation libs.kotlinx.coroutines.core
+    implementation libs.kotlinx.coroutines.android
+
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.activity
+    implementation libs.eventbus
+    implementation libs.auc
+    implementation libs.gson
+
+    implementation libs.immersionbar
+    implementation libs.immersionbar.ktx
+
+    kapt(libs.hilt.compiler)
+    implementation(libs.hilt)
+
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+
+    implementation libs.easywindow
+    implementation libs.androidx.leanback
+    implementation libs.acra.http
+
+    // opencv module (需确保已提供 arm64-v8a 的 .so)
+    implementation project(':opencv')
+//    implementation 'com.github.SmilingBoy:OpencvDemo:Tag'
+
+
+    testImplementation libs.junit
+    androidTestImplementation libs.androidx.junit
+}
